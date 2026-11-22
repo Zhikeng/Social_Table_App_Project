@@ -1,10 +1,24 @@
-./mvnw clean spring-boot:run
+Command	                What it does
+mvn dependency:resolve	Only downloads dependencies. Builds nothing.
+mvn compile	            Downloads dependencies, then compiles your code.
+mvn test	            Does everything above, then runs your tests.
+mvn clean	            Deletes the target/ folder (old build output).
+mvn package	            Compiles, tests, and builds the runnable .jar in target/.
+mvn install	            Does everything package does, plus copies the jar into your local Maven repository (~/.m2).
+mvn spring-boot:run	    Downloads anything missing, compiles, and starts your app.
+-DskipTests	            A flag that skips running tests.
+-U                      Updates by redownloading
 
-mvn test
+
 
 npx create-expo-app@latest mobile #sdk 58
 
 npx expo start
+
+npx expo install <pkg>
+
+npm audit
+
 
 for mobile/
 
@@ -12,6 +26,22 @@ npm run lint
 npx tsc --noEmit
 
 
-for backend/
 
-./mvnw test
+
+docker compose up --build
+
+docker compose up -d          # run in background
+docker compose logs -f api    # follow API logs
+docker compose down           # stop (keeps data)
+docker compose down -v        # stop and wipe the database
+
+docker build --pull -t bounce-api .
+docker run --rm -p 8080:8080 --env-file .env bounce-api
+
+
+
+
+add dependencies to pom.xml directly to update
+
+
+look into so updates are sent easily through Docker Hub and GitHub Container Registry (GHCR)
